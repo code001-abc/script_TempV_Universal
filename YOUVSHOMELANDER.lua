@@ -74,31 +74,31 @@ end
 -- ===== ФУНКЦИЯ: ОПРЕДЕЛЕНИЕ ТИПА ОБЪЕКТА (только точные названия) =====
 local function getObjectType(obj)
     local name = obj.Name
-    
+
     -- Коробка VoughtCrate (точное совпадение)
     if name == "VoughtCrate" then
         return "crate"
     end
-    
+
     -- Сыворотки (точные названия)
     if name == "TempVSyringe" or name == "Syringe" or name == "Vial" or name == "TempV" then
         return "syringe"
     end
-    
+
     return nil
 end
 
 -- ===== ФУНКЦИЯ: ОДНОКРАТНОЕ СКАНИРОВАНИЕ =====
 local function findAndHighlightAll()
     if scanCompleted then return end
-    
+
     print("[ESP] Начинаю однократное сканирование...")
     local crates = 0
     local syringes = 0
-    
+
     for _, obj in pairs(workspace:GetDescendants()) do
         if obj:IsDescendantOf(LocalPlayer.Character) then continue end
-        
+
         local objType = getObjectType(obj)
         if objType == "crate" then
             addCrateHighlight(obj)
@@ -108,7 +108,7 @@ local function findAndHighlightAll()
             syringes = syringes + 1
         end
     end
-    
+
     scanCompleted = true
     print("[ESP] Сканирование завершено! Коробок VoughtCrate: " .. crates .. ", Сывороток: " .. syringes)
 end
@@ -310,7 +310,7 @@ workspace.DescendantAdded:Connect(function(obj)
     task.wait(0.1)
     if not syringeESP then return end
     if syringeHighlights[obj] then return end
-    
+
     local objType = getObjectType(obj)
     if objType == "crate" then
         addCrateHighlight(obj)
